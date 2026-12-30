@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+	<meta title="Play" package="org.openfl.pixelbender.play" version="1.0.0" company="OpenFL" />
+	<app main="Play" path="../../build/ruffle" file="Play" />
+	<window width="64" height="64" fps="24" background="#FFFFFF" />
+	<source path="src" />
+	<haxelib name="openfl" />
+	<haxelib name="pixelbender" />
+</project>

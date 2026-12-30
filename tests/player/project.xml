@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+	<meta title="Player" package="org.openfl.pixelbender.player" version="1.0.0" company="OpenFL" />
+	<app main="Player" path="../../build/player" file="Player" />
+	<window width="64" height="64" fps="60" background="#FFFFFF" />
+	<source path="src" />
+	<haxelib name="openfl" />
+	<haxelib name="pixelbender" />
+</project>

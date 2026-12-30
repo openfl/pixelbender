@@ -1,0 +1,11 @@
+{
+	"name": "pixelbender",
+	"url": "https://github.com/openfl/pixelbender",
+	"license": "MIT",
+	"tags": ["openfl", "flash", "shader", "pbj"],
+	"description": "Runs Pixel Bender programs (.pbj files) as shaders in OpenFL",
+	"version": "0.1.0",
+	"releasenote": "The first version",
+	"contributors": ["Dimensionscape"],
+	"classPath": "src"
+}
