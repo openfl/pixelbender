@@ -29,7 +29,7 @@ A real program takes about 2 ms to turn into GLSL on Neko, the slowest target; t
 
 ## How exact it is
 
-The measure is Adobe's AIR 32 on Windows. It was given 4,145 programs to run and 99,292 to load; `answers/` holds what it did. OpenFL was given the same, on Neko and as C++ with Mesa's driver, and in Chrome with WebGL 1 and 2.
+The measure is Adobe's AIR 32 on Windows. It was given 4,211 programs to run and 99,292 to load; `answers/` holds what it did. OpenFL was given the same, on Neko and as C++ with Mesa's driver, and in Chrome with WebGL 1 and 2.
 
 | What | Off by at most |
 | --- | --- |
@@ -54,7 +54,8 @@ By how OpenFL 9.7 is:
 - A job that cannot run does nothing, where AIR throws an error from `start()` (2004, 2162, 2164 to 2167). A value of the wrong type counts as 0.
 - `value` of a `bool` parameter holds `true` and `false` at first, where AIR has 1 and 0. Any number can be set, as in AIR.
 - `index` of a parameter or an input is OpenGL's place for it.
-- `beginShaderFill()` leaves its matrix out, and `BitmapData.applyFilter()` does nothing with a `ShaderFilter`. Both are so for GLSL too.
+- `beginShaderFill()` leaves its matrix out, for GLSL too.
+- `BitmapData.applyFilter()` with a `ShaderFilter` keeps a bitmap without alpha opaque, where AIR leaves the alpha of the result in it. The colors are the same.
 - `_OutCoord` in a blend mode is the pixel's place, where AIR always gives 0.5, 0.5.
 - A filter on an object that is between two pixels is not moved to the next one.
 
@@ -99,17 +100,17 @@ python ruffle.py <ruffle>/tests/tests/swfs/avm2
 
 `tools/air/ask.py` puts those to AIR that have no answer yet, and `tools/air/show.py` shows answers in words. `tests/player/compare.py -v <name>` shows both sides of a case.
 
-**Ruffle's tests of Pixel Bender** (33 folders, `pixelbender_*`) are played from their scripts and compared with what they expect. 24 of the 33 pass, with WebGL 1 and with WebGL 2. The other 9 differ in nothing but what is named above:
+**Ruffle's tests of Pixel Bender** (33 folders, `pixelbender_*`) are played from their scripts and compared with what they expect. 25 of the 33 pass, with WebGL 1 and with WebGL 2. The other 8 differ in nothing but what is named above:
 
 | Test | Why |
 | --- | --- |
 | `input`, `malformed_data`, `outputs`, `parameters` | a job that cannot run does nothing |
 | `parameters_bool`, and 4 lines of `parameters` | `true` instead of 1 |
-| `ordered_dither`, `effect_glassDisplace_shaderfilter` | `applyFilter()` and `generateFilterRect()` with a `ShaderFilter` |
+| `ordered_dither` | 6 of 8,192 pixels on the stage |
 | `eof` | OpenFL's `EOFError` keeps its own name |
 | `shaderdata` | `index` |
 
-`ordered_dither` also has 6 of 8,192 pixels wrong on the stage: half transparent grays that the browser stores one of 255 lower, just at a threshold. `dithering` is only a movie, so its script here was written from what the movie holds.
+The 6 pixels of `ordered_dither` are half transparent grays that the browser stores one of 255 lower, just at a threshold. `dithering` is only a movie, so its script here was written from what the movie holds.
 
 ## Why it does not use format.pbj
 

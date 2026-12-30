@@ -166,7 +166,12 @@ class Player extends Sprite
 		{
 			target = new BitmapData(item.width, item.height, true, 0);
 			var from = picture(item.picture);
-			target.applyFilter(from, from.rect, new Point(2, 2), filter(shader, item));
+			if (item.behind != null) target = picture(item.behind);
+			if (item.self) target = from;
+			var r:Array<Float> = item.rect;
+			var p:Array<Float> = item.point;
+			target.applyFilter(from, r != null ? new Rectangle(r[0], r[1], r[2], r[3]) : from.rect, p != null ? new Point(p[0], p[1]) : new Point(2, 2),
+				filter(shader, item));
 			return result(target, "bitmap");
 		}
 		else if (item.way == "shown")

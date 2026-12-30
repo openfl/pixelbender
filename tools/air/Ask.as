@@ -88,7 +88,7 @@ package
 				where = "start";
 				if (item.way)
 				{
-					said.out = drawn(shader, item);
+					said.out = drawn(shader, item, said);
 					return said;
 				}
 				var target:Object = item.target == "vector" ? new Vector.<Number>() : item.target == "bitmap" ? new BitmapData(item.width, item.height, true, 0) : new ByteArray();
@@ -104,7 +104,7 @@ package
 		}
 
 		// The program as a filter, a fill or a blend mode, as the pixels of a bitmap
-		private function drawn(shader:Shader, item:Object):String
+		private function drawn(shader:Shader, item:Object, said:Object):String
 		{
 			var target:BitmapData = new BitmapData(item.width, item.height, true, 0);
 			var shape:Shape = new Shape();
@@ -113,7 +113,11 @@ package
 				var filter:ShaderFilter = new ShaderFilter(shader);
 				if (item.extension) filter.leftExtension = filter.rightExtension = filter.topExtension = filter.bottomExtension = item.extension;
 				var from:BitmapData = picture(item.picture);
-				target.applyFilter(from, from.rect, new Point(2, 2), filter);
+				if ("behind" in item) target = picture(item.behind);
+				if (item.self) target = from;
+				var rect:Rectangle = item.rect ? new Rectangle(item.rect[0], item.rect[1], item.rect[2], item.rect[3]) : from.rect;
+				if (item.rect) said.rect = target.generateFilterRect(rect, filter).toString();
+				target.applyFilter(from, rect, item.point ? new Point(item.point[0], item.point[1]) : new Point(2, 2), filter);
 			}
 			else if (item.way == "fill")
 			{

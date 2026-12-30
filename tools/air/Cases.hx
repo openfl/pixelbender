@@ -1053,7 +1053,43 @@ class Cases
 		}
 		add("drawn.fill.none", program([COORD, out4()], place), {width: 7, height: 7, way: "fill"});
 		add("drawn.fill.none.matrix", program([COORD, out4()], place), {width: 7, height: 7, way: "fill", matrix: [2, 0, 0, 2, 1, 0]});
+		// A part of a picture, to another place, on pixels that are there already
+		var large = {kind: "bitmap", width: 5, height: 5, data: [for (i in 0...25) (i == 12 ? "80" : "ff") + pair(i % 5 * 40 + 20) + pair(Std.int(i / 5) * 40 + 20) + "80"].join("")};
+		var half = {kind: "bitmap", width: 8, height: 8, data: [for (i in 0...64) "8000ff00"].join("")};
+		var full = {kind: "bitmap", width: 8, height: 8, transparent: false, data: [for (i in 0...64) "ff00ff00"].join("")};
+		var ways:Array<Dynamic> = [
+			{id: "start", rect: [1, 2, 3, 2], point: [0, 0]},
+			{id: "moved", rect: [1, 2, 3, 2], point: [2, 1]},
+			{id: "before", rect: [1, 1, 4, 4], point: [-1, -2]},
+			{id: "after", rect: [0, 0, 5, 5], point: [5, 6]},
+			{id: "between", rect: [1.5, 1.25, 2, 2], point: [1.5, 0.75]},
+			{id: "over", rect: [3, 3, 4, 4], point: [0, 0]},
+			{id: "under", rect: [-1, -2, 4, 4], point: [0, 0]},
+			{id: "half", rect: [1, 1, 3, 3], point: [1, 1], behind: half},
+			{id: "full", rect: [1, 1, 3, 3], point: [1, 1], behind: full},
+			{id: "self", rect: [1, 1, 3, 3], point: [2, 2], self: true},
+			{id: "whole", rect: [0, 0, 5, 5], point: [0, 0], self: true}
+		];
+		for (way in ways)
+		{
+			for (one in [where[0], where[1], where[4]])
+			{
+				for (extension in [0, 1])
+				{
+					var item:Dynamic = {width: 8, height: 8, way: "filter", picture: large, rect: way.rect, point: way.point};
+					if (extension > 0) item.extension = extension;
+					if (way.behind != null) item.behind = way.behind;
+					if (way.self) item.self = true;
+					add('drawn.filter.part.${way.id}.${extension > 0 ? "wide." : ""}${one.id}', one.code, item);
+				}
+			}
+		}
 		add("drawn.filter.none", program([COORD, out4()], place), {width: 7, height: 7, way: "filter", picture: picture});
+	}
+
+	static function pair(value:Int):String
+	{
+		return StringTools.hex(value, 2).toLowerCase();
 	}
 
 	// ---- metadata of every type, and names that meet

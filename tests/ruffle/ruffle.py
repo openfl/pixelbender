@@ -135,7 +135,6 @@ KNOWN = [
 	("EOFError has its own name", lambda a, b: a == (b or '').replace('EOFError', 'Error')),
 	("a job that cannot run does nothing, where AIR throws an error", lambda a, b: a is None and b == 'Result: ffffffff'),
 	("a bool is true or false, where AIR has 1 or 0", lambda a, b: re.match(r'  pBool\d?=', a or b) and a == (b or '').replace('true', '1').replace('false', '0')),
-	("generateFilterRect() and applyFilter() know no ShaderFilter", lambda a, b: re.match(r'Dest rect|Unexpected pixel 0|alpha \d+, row|There may be more', a or b)),
 	("index is that of the uniform", lambda a, b: re.match(r'\s*index: ', a or '')),
 ]
 

@@ -58,7 +58,6 @@ KNOWN = [
 	(r'^param\.0[8d]\.(value|bits)', 'an int beyond 32 bits'),
 	(r'^param\.(0f|10)\.default$', 'a bool that is neither 0 nor 1 by default'),
 	(r'^param\.(0[d-f]|10)\.(given|short|long|mask|value)', 'a bool that is neither 0 nor 1, which is 1 in C++'),
-	(r'^drawn\.filter', 'BitmapData.applyFilter() with a ShaderFilter does nothing in OpenFL'),
 	(r'^drawn\.fill\..*matrix', 'the matrix of beginShaderFill() does nothing in OpenFL'),
 	(r'^drawn\.blend\.place', '_OutCoord in a blend mode, which is always 0.5 in AIR'),
 	(r'^shown\.between', 'an object between pixels, which AIR moves to the next pixel'),
@@ -85,6 +84,8 @@ for name, case in cases.items():
 	if 'out' not in a: continue
 	if case.get('target') == 'bitmap' or case.get('way'):
 		x, y = bytes.fromhex(a['out']), bytes.fromhex(b['out'])
+		# AIR's filters leave an alpha in a bitmap that has none, over the same colors. OpenFL keeps it opaque.
+		if (case.get('behind') or {}).get('transparent') is False: x = bytes(255 if i % 4 == 0 else v for i, v in enumerate(x))
 		# Colors are kept multiplied by their alpha, so that is what is compared
 		def kept(pixels): return [v if i % 4 == 0 else v * pixels[i - i % 4] / 255 for i, v in enumerate(pixels)]
 		off = max([abs(i - j) for i, j in zip(kept(x), kept(y))] + [0 if len(x) == len(y) else 999])
