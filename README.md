@@ -29,7 +29,7 @@ A real program takes about 2 ms to turn into GLSL on Neko, the slowest target; t
 
 ## How exact it is
 
-The measure is Adobe's AIR 32 on Windows. It was given 4,211 programs to run and 99,292 to load; `answers/` holds what it did. OpenFL was given the same, on Neko and as C++ with Mesa's driver, and in Chrome with WebGL 1 and 2.
+The measure is Adobe's AIR 32 on Windows. It was given 4,221 programs to run and 99,292 to load; `answers/` holds what it did. OpenFL was given the same, on Neko and as C++ with Mesa's driver, and in Chrome with WebGL 1 and 2.
 
 | What | Off by at most |
 | --- | --- |
@@ -54,7 +54,8 @@ By how OpenFL 9.7 is:
 - A job that cannot run does nothing, where AIR throws an error from `start()` (2004, 2162, 2164 to 2167). A value of the wrong type counts as 0.
 - `value` of a `bool` parameter holds `true` and `false` at first, where AIR has 1 and 0. Any number can be set, as in AIR.
 - `index` of a parameter or an input is OpenGL's place for it.
-- `beginShaderFill()` leaves its matrix out, for GLSL too.
+- A matrix of `beginShaderFill()` that has no inverse is left out, so `_OutCoord` is the place in the shape. In AIR it is the place in the whole target.
+- In a fill whose matrix turns or skews a picture, AIR's `sampleNearest` reads 1/8 of a pixel further left. `_OutCoord` is the same.
 - `BitmapData.applyFilter()` with a `ShaderFilter` keeps a bitmap without alpha opaque, where AIR leaves the alpha of the result in it. The colors are the same.
 - `_OutCoord` in a blend mode is the pixel's place, where AIR always gives 0.5, 0.5.
 - A filter on an object that is between two pixels is not moved to the next one.

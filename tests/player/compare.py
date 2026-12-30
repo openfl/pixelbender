@@ -58,7 +58,8 @@ KNOWN = [
 	(r'^param\.0[8d]\.(value|bits)', 'an int beyond 32 bits'),
 	(r'^param\.(0f|10)\.default$', 'a bool that is neither 0 nor 1 by default'),
 	(r'^param\.(0[d-f]|10)\.(given|short|long|mask|value)', 'a bool that is neither 0 nor 1, which is 1 in C++'),
-	(r'^drawn\.fill\..*matrix', 'the matrix of beginShaderFill() does nothing in OpenFL'),
+	(r'^drawn\.fill\..*matrix\.(zero|flat)', 'a fill whose matrix has no inverse, where AIR gives the place in the whole target'),
+	(r'^drawn\.fill\.matrix\.(slanted|leaning)\.SampleNearest', 'a picture on a slant, which AIR reads 1/8 of a pixel further left'),
 	(r'^drawn\.blend\.place', '_OutCoord in a blend mode, which is always 0.5 in AIR'),
 	(r'^shown\.between', 'an object between pixels, which AIR moves to the next pixel'),
 ]

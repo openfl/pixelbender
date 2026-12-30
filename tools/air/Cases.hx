@@ -1053,6 +1053,19 @@ class Cases
 		}
 		add("drawn.fill.none", program([COORD, out4()], place), {width: 7, height: 7, way: "fill"});
 		add("drawn.fill.none.matrix", program([COORD, out4()], place), {width: 7, height: 7, way: "fill", matrix: [2, 0, 0, 2, 1, 0]});
+		// A matrix that turns, one that turns and scales, and two that have no inverse
+		var matrices:Array<Dynamic> = [
+			{id: "turned", matrix: [0, 1, -1, 0, 5, 1]},
+			{id: "slanted", matrix: [1.5, 0.5, -0.75, 1.25, 2, -1]},
+			{id: "leaning", matrix: [1.5, 0.5, -0.75, 1.25, 2.2, -1.1]},
+			{id: "zero", matrix: [0, 0, 0, 0, 2, 1]},
+			{id: "flat", matrix: [1, 1, 1, 1, 2, 1]}
+		];
+		for (one in matrices)
+		{
+			add('drawn.fill.none.matrix.${one.id}', program([COORD, out4()], place), {width: 7, height: 7, way: "fill", matrix: one.matrix});
+			add('drawn.fill.matrix.${one.id}.${where[1].id}', where[1].code, {width: 7, height: 7, way: "fill", matrix: one.matrix, inputs: {a: picture}});
+		}
 		// A part of a picture, to another place, on pixels that are there already
 		var large = {kind: "bitmap", width: 5, height: 5, data: [for (i in 0...25) (i == 12 ? "80" : "ff") + pair(i % 5 * 40 + 20) + pair(Std.int(i / 5) * 40 + 20) + "80"].join("")};
 		var half = {kind: "bitmap", width: 8, height: 8, data: [for (i in 0...64) "8000ff00"].join("")};
