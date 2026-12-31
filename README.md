@@ -17,7 +17,7 @@ haxelib git pixelbender https://github.com/openfl/pixelbender
 
 A project only names it, `<haxelib name="pixelbender" />`, and `Shader.byteCode` works: in `ShaderJob`, `ShaderFilter`, `beginShaderFill()`, `lineShaderStyle()` and `blendShader`. Nothing has to be called. A project that does not name it has none of it, and OpenFL leaves byte code alone, as before.
 
-It needs OpenFL 9.7, which is not released yet, with [openfl/openfl#3067](https://github.com/openfl/openfl/pull/3067), and OpenGL or WebGL 1, as every `Shader` in OpenFL. It has nothing for the Flash target, which reads byte code itself.
+It needs OpenFL 9.7, which is not released yet, with [openfl/openfl#3067](https://github.com/openfl/openfl/pull/3067) and [openfl/openfl#3071](https://github.com/openfl/openfl/pull/3071), and OpenGL or WebGL 1, as every `Shader` in OpenFL. It has nothing for the Flash target, which reads byte code itself.
 
 ## How it works
 
